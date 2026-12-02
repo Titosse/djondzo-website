@@ -33,13 +33,15 @@ export function DjondzoMark({
 export function Brand({
   compact = false,
   inverse = false,
+  href = "/",
 }: {
   compact?: boolean;
   inverse?: boolean;
+  href?: string;
 }) {
   return (
     <Link
-      href="/"
+      href={href}
       className="inline-flex min-h-11 items-center gap-2.5 rounded-xl"
       aria-label="Djondzo Escolar — página inicial"
     >

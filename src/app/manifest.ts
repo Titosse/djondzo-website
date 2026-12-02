@@ -1,2 +1,16 @@
-import type { MetadataRoute } from "next"; import { siteConfig } from "@/config/site";
-export default function manifest():MetadataRoute.Manifest{return{name:siteConfig.name,short_name:siteConfig.shortName,description:siteConfig.description,start_url:"/",display:"standalone",background_color:"#F8FAFC",theme_color:"#155DFC",lang:siteConfig.language,icons:[{src:"/icon.svg",sizes:"any",type:"image/svg+xml"}]}}
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Djondzo Escolar",
+    short_name: "Djondzo",
+    description:
+      "Djondzo school management system / Sistema de gestão escolar Djondzo.",
+    start_url: "/pt",
+    display: "standalone",
+    background_color: "#F8FAFC",
+    theme_color: "#155DFC",
+    lang: "pt-MZ",
+    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+  };
+}

@@ -2,59 +2,27 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { Locale } from "@/i18n/config";
+import { getMessages } from "@/i18n/messages";
 
-const screens = [
-  {
-    id: "inicio",
-    label: "Início",
-    image: "/product/mobile/inicio.webp",
-    title: "O dia escolar começa com uma visão clara.",
-    text: "O aluno vê média, presença, disciplinas, tarefas pendentes e o horário de hoje logo ao entrar.",
-  },
-  {
-    id: "calendario",
-    label: "Calendário",
-    image: "/product/mobile/calendario.webp",
-    title: "Horário e aulas organizados por dia.",
-    text: "A semana mostra as aulas programadas, horários, professores e sala, com acesso rápido às presenças.",
-  },
-  {
-    id: "tarefas",
-    label: "Tarefas",
-    image: "/product/mobile/tarefas.webp",
-    title: "Tarefas, conteúdos e biblioteca no mesmo espaço de aprendizagem.",
-    text: "O aluno acompanha actividades atribuídas, conteúdos da turma e materiais sem sair da aplicação.",
-  },
-  {
-    id: "notas",
-    label: "Notas",
-    image: "/product/mobile/notas.webp",
-    title: "Desempenho académico explicado, não apenas listado.",
-    text: "Média geral, disciplinas aprovadas, em risco e resultados por período ficam disponíveis num espaço próprio.",
-  },
-  {
-    id: "financeiro",
-    label: "Financeiro",
-    image: "/product/mobile/financeiro.webp",
-    title: "A situação financeira também fica transparente para o aluno.",
-    text: "Mensalidades, valores pendentes, pagamentos realizados e próximos vencimentos podem ser consultados no telemóvel.",
-  },
-  {
-    id: "mediateca",
-    label: "Mediateca",
-    image: "/product/mobile/mediateca.webp",
-    title: "O catálogo da escola acompanha o aluno.",
-    text: "Pesquisa, reservas e empréstimos da Mediateca ficam disponíveis no mesmo aplicativo usado para a rotina escolar.",
-  },
-];
+const ids = ["inicio", "calendario", "tarefas", "notas", "financeiro", "mediateca"] as const;
 
-export function MobileAppShowcase() {
+export function MobileAppShowcase({ locale }: { locale: Locale }) {
+  const t = getMessages(locale).mobile;
+  const screens = t.screens.map(([label, title, text], index) => ({
+    id: ids[index],
+    label,
+    title,
+    text,
+    image: `/product/mobile/${ids[index]}.webp`,
+  }));
+
   const [activeId, setActiveId] = useState("inicio");
   const active = screens.find((item) => item.id === activeId) ?? screens[0];
 
   return (
     <div className="mobile-app-showcase">
-      <div className="mobile-app-tabs" aria-label="Ecrãs da aplicação móvel">
+      <div className="mobile-app-tabs" aria-label={t.aria}>
         {screens.map((screen) => (
           <button
             key={screen.id}
@@ -74,7 +42,7 @@ export function MobileAppShowcase() {
             <Image
               key={active.id}
               src={active.image}
-              alt={`Aplicação Djondzo para aluno — ${active.label}`}
+              alt={`Djondzo student app — ${active.label}`}
               width={560}
               height={1276}
               sizes="(max-width: 720px) 86vw, 355px"
@@ -88,9 +56,10 @@ export function MobileAppShowcase() {
           <h3 className="mt-3">{active.title}</h3>
           <p>{active.text}</p>
           <div className="mt-6 border-t border-[var(--color-border)] pt-5">
-            <p className="text-base font-medium text-[var(--color-text)]">
-              Um único acesso para acompanhar a rotina escolar.
-            </p>
+            <p className="text-base font-medium text-[var(--color-text)]">{t.common}</p>
+            {locale === "en" && (
+              <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">{t.screenshotNote}</p>
+            )}
           </div>
         </div>
       </div>

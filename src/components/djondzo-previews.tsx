@@ -43,7 +43,9 @@ function WindowShell({
         <div className="flex items-center gap-2.5">
           <DjondzoMark size={28} />
           <div>
-            <p className="text-xs font-semibold text-[var(--color-text)]">Djondzo</p>
+            <p className="text-xs font-semibold text-[var(--color-text)]">
+              Djondzo
+            </p>
             <p className="text-[10px] text-[var(--color-text-muted)]">{area}</p>
           </div>
         </div>
@@ -59,7 +61,10 @@ function WindowShell({
       <div className="dj-window-layout">
         <aside className="dj-window-sidebar">
           {nav.map((item, index) => (
-            <div key={item} className={`dj-window-nav ${index === 0 ? "is-active" : ""}`}>
+            <div
+              key={item}
+              className={`dj-window-nav ${index === 0 ? "is-active" : ""}`}
+            >
               <span className="dj-window-nav-dot" />
               <span>{item}</span>
             </div>
@@ -75,22 +80,38 @@ function PlaceholderValue() {
   return <span className="tabular-nums">—</span>;
 }
 
-export function AdminDashboardPreview({ compact = false }: { compact?: boolean }) {
+export function AdminDashboardPreview({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   return (
     <WindowShell
       area="Administração"
-      nav={["Dashboard", "Estudantes", "Matrículas", "Professores", "Turmas", "Tesouraria"]}
+      nav={[
+        "Dashboard",
+        "Estudantes",
+        "Matrículas",
+        "Professores",
+        "Turmas",
+        "Tesouraria",
+      ]}
     >
-      <div className={`dj-preview-body ${compact ? "dj-preview-body-compact" : ""}`}>
+      <div
+        className={`dj-preview-body ${compact ? "dj-preview-body-compact" : ""}`}
+      >
         <div className="dj-preview-pagehead">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="dj-preview-chip">Administração</span>
-              <span className="dj-preview-status"><span /> Sistema operacional</span>
+              <span className="dj-preview-status">
+                <span /> Sistema operacional
+              </span>
             </div>
             <h3 className="dj-preview-title">Boa tarde, Administrador</h3>
             <p className="dj-preview-meta">
-              <CalendarDays size={12} /> 30 de Setembro de 2026 · Escola de demonstração
+              <CalendarDays size={12} /> 30 de Setembro de 2026 · Escola de
+              demonstração
             </p>
           </div>
           <button type="button" className="dj-preview-primary" tabIndex={-1}>
@@ -101,7 +122,9 @@ export function AdminDashboardPreview({ compact = false }: { compact?: boolean }
         <section className="dj-finance-priority">
           <div className="dj-finance-priority-head">
             <div className="flex items-center gap-3">
-              <span className="dj-finance-icon"><Wallet size={18} /></span>
+              <span className="dj-finance-icon">
+                <Wallet size={18} />
+              </span>
               <div>
                 <p className="dj-preview-kicker">Prioridade administrativa</p>
                 <h4>Estado Financeiro</h4>
@@ -110,7 +133,8 @@ export function AdminDashboardPreview({ compact = false }: { compact?: boolean }
             <span className="dj-state-neutral">Demonstração</span>
           </div>
           <p className="dj-finance-description">
-            Entradas, saídas, dívida exigível e cobranças futuras reunidas no mesmo acompanhamento.
+            Entradas, saídas, dívida exigível e cobranças futuras reunidas no
+            mesmo acompanhamento.
           </p>
           <div className="dj-finance-metrics">
             {[
@@ -125,7 +149,9 @@ export function AdminDashboardPreview({ compact = false }: { compact?: boolean }
                   <div className={`dj-finance-metric-label tone-${tone}`}>
                     <I size={12} /> {String(label)}
                   </div>
-                  <strong><PlaceholderValue /> MTn</strong>
+                  <strong>
+                    <PlaceholderValue /> MTn
+                  </strong>
                 </div>
               );
             })}
@@ -140,13 +166,21 @@ export function FinancePreview() {
   return (
     <WindowShell
       area="Tesouraria"
-      nav={["Gestão Financeira", "Recebimentos", "Despesas", "Folha salarial", "Relatórios"]}
+      nav={[
+        "Gestão Financeira",
+        "Recebimentos",
+        "Despesas",
+        "Folha salarial",
+        "Relatórios",
+      ]}
     >
       <div className="dj-preview-body">
         <div className="dj-preview-pagehead">
           <div>
             <div className="flex items-center gap-2">
-              <p className="dj-preview-kicker text-[var(--color-action)]">Gestão financeira</p>
+              <p className="dj-preview-kicker text-[var(--color-action)]">
+                Gestão financeira
+              </p>
               <span className="dj-state-success">Financeiro activo</span>
             </div>
             <h3 className="dj-preview-title">Gestão Financeira</h3>
@@ -155,9 +189,23 @@ export function FinancePreview() {
             </p>
           </div>
           <div className="dj-preview-actions">
-            <button type="button" className="dj-preview-secondary" tabIndex={-1}><FileDown size={12} /> PDF</button>
-            <button type="button" className="dj-preview-secondary" tabIndex={-1}><FileSpreadsheet size={12} /> Excel</button>
-            <button type="button" className="dj-preview-primary" tabIndex={-1}><Upload size={12} /> Importar Financeiro</button>
+            <button
+              type="button"
+              className="dj-preview-secondary"
+              tabIndex={-1}
+            >
+              <FileDown size={12} /> PDF
+            </button>
+            <button
+              type="button"
+              className="dj-preview-secondary"
+              tabIndex={-1}
+            >
+              <FileSpreadsheet size={12} /> Excel
+            </button>
+            <button type="button" className="dj-preview-primary" tabIndex={-1}>
+              <Upload size={12} /> Importar Financeiro
+            </button>
           </div>
         </div>
 
@@ -171,9 +219,13 @@ export function FinancePreview() {
             const I = Icon as typeof Wallet;
             return (
               <div key={String(label)} className="dj-kpi-cell">
-                <div className={`dj-kpi-icon tone-${tone}`}><I size={14} /></div>
+                <div className={`dj-kpi-icon tone-${tone}`}>
+                  <I size={14} />
+                </div>
                 <span>{String(label)}</span>
-                <strong><PlaceholderValue /> MTn</strong>
+                <strong>
+                  <PlaceholderValue /> MTn
+                </strong>
               </div>
             );
           })}
@@ -186,12 +238,17 @@ export function FinancePreview() {
                 <Upload size={15} className="text-[var(--color-action)]" />
                 <h4>Importação Financeira</h4>
               </div>
-              <p>Dados antigos da escola podem entrar no controlo financeiro do Djondzo.</p>
+              <p>
+                Dados antigos da escola podem entrar no controlo financeiro do
+                Djondzo.
+              </p>
             </div>
             <span className="dj-state-neutral">Excel / XLSX</span>
           </div>
           <div className="dj-import-options">
-            <span>Saldo inicial</span><span>Mensalidades</span><span>Despesas</span>
+            <span>Saldo inicial</span>
+            <span>Mensalidades</span>
+            <span>Despesas</span>
           </div>
         </section>
       </div>
@@ -203,26 +260,52 @@ export function PautasPreview() {
   return (
     <WindowShell
       area="Gestão académica"
-      nav={["Notas", "Pautas", "Assiduidade", "Ano Lectivo", "Horário", "Relatórios"]}
+      nav={[
+        "Notas",
+        "Pautas",
+        "Assiduidade",
+        "Ano Lectivo",
+        "Horário",
+        "Relatórios",
+      ]}
     >
       <div className="dj-preview-body">
         <div className="dj-preview-pagehead">
           <div>
-            <p className="dj-preview-kicker text-[var(--color-action)]">Gestão académica</p>
+            <p className="dj-preview-kicker text-[var(--color-action)]">
+              Gestão académica
+            </p>
             <h3 className="dj-preview-title">Pautas académicas</h3>
             <p className="dj-preview-description">
-              Cadernetas, pautas de frequência e boletins com os dados académicos da escola.
+              Cadernetas, pautas de frequência e boletins com os dados
+              académicos da escola.
             </p>
           </div>
           <div className="dj-preview-actions">
-            <button type="button" className="dj-preview-secondary" tabIndex={-1}><FileDown size={12} /> PDF</button>
-            <button type="button" className="dj-preview-secondary" tabIndex={-1}><Printer size={12} /> Imprimir</button>
-            <button type="button" className="dj-preview-primary" tabIndex={-1}><RefreshCw size={12} /> Gerar documento</button>
+            <button
+              type="button"
+              className="dj-preview-secondary"
+              tabIndex={-1}
+            >
+              <FileDown size={12} /> PDF
+            </button>
+            <button
+              type="button"
+              className="dj-preview-secondary"
+              tabIndex={-1}
+            >
+              <Printer size={12} /> Imprimir
+            </button>
+            <button type="button" className="dj-preview-primary" tabIndex={-1}>
+              <RefreshCw size={12} /> Gerar documento
+            </button>
           </div>
         </div>
 
         <div className="dj-filter-panel">
-          <div className="dj-filter-title"><Filter size={14} /> Filtros do documento</div>
+          <div className="dj-filter-title">
+            <Filter size={14} /> Filtros do documento
+          </div>
           <div className="dj-filter-grid">
             {[
               ["Documento", "Caderneta"],
@@ -247,8 +330,13 @@ export function PautasPreview() {
             <span className="dj-state-neutral">Ano lectivo 2026</span>
           </div>
           <div className="dj-document-table">
-            <span>Nº</span><span>Aluno</span><span>ACS1</span><span>ACS2</span><span>AT</span><span>Média</span>
-            {[1,2,3].flatMap((row) => [
+            <span>Nº</span>
+            <span>Aluno</span>
+            <span>ACS1</span>
+            <span>ACS2</span>
+            <span>AT</span>
+            <span>Média</span>
+            {[1, 2, 3].flatMap((row) => [
               <span key={`${row}-n`}>{row}</span>,
               <span key={`${row}-a`}>Aluno de demonstração</span>,
               <span key={`${row}-1`}>—</span>,
@@ -267,42 +355,87 @@ export function MediatecaPreview() {
   return (
     <WindowShell
       area="Mediateca Escolar"
-      nav={["Visão geral", "Catálogo", "Exemplares", "Empréstimos", "Reservas", "Localizações"]}
+      nav={[
+        "Visão geral",
+        "Catálogo",
+        "Exemplares",
+        "Empréstimos",
+        "Reservas",
+        "Localizações",
+      ]}
     >
       <div className="dj-preview-body">
         <div className="dj-preview-pagehead">
           <div>
-            <p className="dj-preview-kicker text-[var(--color-action)]">Mediateca Escolar</p>
+            <p className="dj-preview-kicker text-[var(--color-action)]">
+              Mediateca Escolar
+            </p>
             <h3 className="dj-preview-title">Gestão da Mediateca</h3>
             <p className="dj-preview-description">
-              Catálogo, localização, exemplares, empréstimos e reservas num único lugar.
+              Catálogo, localização, exemplares, empréstimos e reservas num
+              único lugar.
             </p>
           </div>
-          <button type="button" className="dj-preview-primary" tabIndex={-1}>Novo empréstimo</button>
+          <button type="button" className="dj-preview-primary" tabIndex={-1}>
+            Novo empréstimo
+          </button>
         </div>
 
         <div className="dj-mediateca-tabs">
-          {['Visão geral','Catálogo','Exemplares','Empréstimos','Reservas','Localizações'].map((item,index)=>(
-            <span key={item} className={index===0?'is-active':''}>{item}</span>
+          {[
+            "Visão geral",
+            "Catálogo",
+            "Exemplares",
+            "Empréstimos",
+            "Reservas",
+            "Localizações",
+          ].map((item, index) => (
+            <span key={item} className={index === 0 ? "is-active" : ""}>
+              {item}
+            </span>
           ))}
         </div>
 
         <div className="dj-mediateca-kpis">
           {[
-            [BookOpen,'Títulos'],[BookCopy,'Exemplares'],[CheckCircle2,'Disponíveis'],[Users,'Emprestados'],[AlertTriangle,'Em atraso'],[Clock3,'Reservas activas']
-          ].map(([Icon,label])=>{ const I=Icon as typeof BookOpen; return (
-            <div key={String(label)}><I size={14}/><span>{String(label)}</span><strong>—</strong></div>
-          )})}
+            [BookOpen, "Títulos"],
+            [BookCopy, "Exemplares"],
+            [CheckCircle2, "Disponíveis"],
+            [Users, "Emprestados"],
+            [AlertTriangle, "Em atraso"],
+            [Clock3, "Reservas activas"],
+          ].map(([Icon, label]) => {
+            const I = Icon as typeof BookOpen;
+            return (
+              <div key={String(label)}>
+                <I size={14} />
+                <span>{String(label)}</span>
+                <strong>—</strong>
+              </div>
+            );
+          })}
         </div>
 
         <div className="dj-mediateca-list">
-          <div className="dj-mediateca-list-head"><strong>Circulação recente</strong><span>Estado</span></div>
+          <div className="dj-mediateca-list-head">
+            <strong>Circulação recente</strong>
+            <span>Estado</span>
+          </div>
           {[
-            ['Livro de demonstração','Aluno · Devolução prevista','Em curso'],
-            ['Manual de referência','Professor · Reserva','Reservado'],
-            ['Obra do catálogo','Aluno · Fila de reserva','Em espera'],
-          ].map(([title,meta,state])=>(
-            <div key={title}><span className="dj-book-mark"><Library size={13}/></span><span><strong>{title}</strong><small>{meta}</small></span><em>{state}</em></div>
+            ["Livro de demonstração", "Aluno · Devolução prevista", "Em curso"],
+            ["Manual de referência", "Professor · Reserva", "Reservado"],
+            ["Obra do catálogo", "Aluno · Fila de reserva", "Em espera"],
+          ].map(([title, meta, state]) => (
+            <div key={title}>
+              <span className="dj-book-mark">
+                <Library size={13} />
+              </span>
+              <span>
+                <strong>{title}</strong>
+                <small>{meta}</small>
+              </span>
+              <em>{state}</em>
+            </div>
           ))}
         </div>
       </div>
@@ -310,26 +443,48 @@ export function MediatecaPreview() {
   );
 }
 
-
 export function AttendancePreview() {
   return (
     <WindowShell
       area="Assiduidade"
-      nav={["Assiduidade", "Turmas", "Presenças", "Mapa de faltas", "Relatórios"]}
+      nav={[
+        "Assiduidade",
+        "Turmas",
+        "Presenças",
+        "Mapa de faltas",
+        "Relatórios",
+      ]}
     >
       <div className="dj-preview-body">
         <div className="dj-preview-pagehead">
           <div>
-            <p className="dj-preview-kicker text-[var(--color-action)]">Ano lectivo 2026</p>
+            <p className="dj-preview-kicker text-[var(--color-action)]">
+              Ano lectivo 2026
+            </p>
             <h3 className="dj-preview-title">Assiduidade</h3>
             <p className="dj-preview-description">
-              Monitorização de presença, faltas, atrasos e desempenho de frequência dos estudantes.
+              Monitorização de presença, faltas, atrasos e desempenho de
+              frequência dos estudantes.
             </p>
           </div>
           <div className="dj-preview-actions">
-            <button type="button" className="dj-preview-secondary" tabIndex={-1}><FileDown size={12}/> PDF</button>
-            <button type="button" className="dj-preview-secondary" tabIndex={-1}><Upload size={12}/> Importar mapa</button>
-            <button type="button" className="dj-preview-primary" tabIndex={-1}><Download size={12}/> Mapa de faltas</button>
+            <button
+              type="button"
+              className="dj-preview-secondary"
+              tabIndex={-1}
+            >
+              <FileDown size={12} /> PDF
+            </button>
+            <button
+              type="button"
+              className="dj-preview-secondary"
+              tabIndex={-1}
+            >
+              <Upload size={12} /> Importar mapa
+            </button>
+            <button type="button" className="dj-preview-primary" tabIndex={-1}>
+              <Download size={12} /> Mapa de faltas
+            </button>
           </div>
         </div>
         <div className="dj-kpi-strip">
@@ -342,7 +497,9 @@ export function AttendancePreview() {
             const I = Icon as typeof CheckCircle2;
             return (
               <div key={String(label)} className="dj-kpi-cell">
-                <div className={`dj-kpi-icon tone-${tone}`}><I size={14}/></div>
+                <div className={`dj-kpi-icon tone-${tone}`}>
+                  <I size={14} />
+                </div>
                 <span>{String(label)}</span>
                 <strong>—</strong>
               </div>
@@ -358,8 +515,14 @@ export function AttendancePreview() {
             <span className="dj-state-neutral">Demonstração</span>
           </div>
           <div className="dj-attendance-bars">
-            {[74,88,66,92,81].map((value,index)=>(
-              <div key={index}><span>{['5ª A','6ª B','7ª A','8ª B','9ª A'][index]}</span><i><b style={{width:`${value}%`}} /></i><em>—</em></div>
+            {[74, 88, 66, 92, 81].map((value, index) => (
+              <div key={index}>
+                <span>{["5ª A", "6ª B", "7ª A", "8ª B", "9ª A"][index]}</span>
+                <i>
+                  <b style={{ width: `${value}%` }} />
+                </i>
+                <em>—</em>
+              </div>
             ))}
           </div>
         </div>
@@ -377,32 +540,50 @@ export function CommunicationPreview() {
       <div className="dj-preview-body">
         <div className="dj-preview-pagehead">
           <div>
-            <p className="dj-preview-kicker text-[var(--color-action)]">Comunicação escolar</p>
+            <p className="dj-preview-kicker text-[var(--color-action)]">
+              Comunicação escolar
+            </p>
             <h3 className="dj-preview-title">Comunicação</h3>
-            <p className="dj-preview-description">Envia avisos por WhatsApp e/ou SMS para grupos da escola.</p>
+            <p className="dj-preview-description">
+              Envia avisos por WhatsApp e/ou SMS para grupos da escola.
+            </p>
           </div>
           <span className="dj-state-neutral">Histórico disponível</span>
         </div>
         <div className="dj-communication-panel">
           <div className="dj-communication-section">
-            <div className="flex items-center gap-2"><Megaphone size={14} className="text-[var(--color-action)]"/><strong>Novo comunicado</strong></div>
+            <div className="flex items-center gap-2">
+              <Megaphone size={14} className="text-[var(--color-action)]" />
+              <strong>Novo comunicado</strong>
+            </div>
             <p>Escolhe o público, o(s) canal(is) e escreve a mensagem.</p>
           </div>
           <div className="dj-communication-grid">
             <div>
               <span>Para quem?</span>
-              <div className="dj-choice-row"><b>Alunos</b><b>Professores</b><b>Encarregados</b></div>
+              <div className="dj-choice-row">
+                <b>Alunos</b>
+                <b>Professores</b>
+                <b>Encarregados</b>
+              </div>
             </div>
             <div>
               <span>Por onde?</span>
-              <div className="dj-choice-row"><b><MessageCircleMore size={11}/> WhatsApp</b><b>SMS</b></div>
+              <div className="dj-choice-row">
+                <b>
+                  <MessageCircleMore size={11} /> WhatsApp
+                </b>
+                <b>SMS</b>
+              </div>
             </div>
           </div>
           <label className="dj-message-preview">
             <span>Mensagem</span>
             <div>Escreve o comunicado...</div>
           </label>
-          <button type="button" className="dj-preview-primary" tabIndex={-1}>Enviar comunicado</button>
+          <button type="button" className="dj-preview-primary" tabIndex={-1}>
+            Enviar comunicado
+          </button>
         </div>
       </div>
     </WindowShell>
@@ -410,32 +591,60 @@ export function CommunicationPreview() {
 }
 export function StudentPreview({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={`dj-student-preview ${compact ? "is-compact" : ""}`} aria-hidden="true">
+    <div
+      className={`dj-student-preview ${compact ? "is-compact" : ""}`}
+      aria-hidden="true"
+    >
       <div className="dj-student-top">
         <div>
           <span>Boa tarde,</span>
           <strong>Aluno</strong>
           <small>5ª Classe — 5ª A · Ano Lectivo 2026</small>
         </div>
-        <span className="dj-online"><i /> Online</span>
+        <span className="dj-online">
+          <i /> Online
+        </span>
       </div>
       <div className="dj-student-kpis">
         {[
-          [BookOpen,'Disciplinas','activas este ano'],
-          [Clock3,'Tarefas Pendentes','para entregar'],
-          [CheckCircle2,'Presença','taxa de comparência'],
-          [GraduationCap,'Média Geral','de 20 valores'],
-        ].map(([Icon,label,sub])=>{ const I=Icon as typeof BookOpen; return (
-          <div key={String(label)}><I size={15}/><span>{String(label)}</span><strong>—</strong><small>{String(sub)}</small></div>
-        )})}
+          [BookOpen, "Disciplinas", "activas este ano"],
+          [Clock3, "Tarefas Pendentes", "para entregar"],
+          [CheckCircle2, "Presença", "taxa de comparência"],
+          [GraduationCap, "Média Geral", "de 20 valores"],
+        ].map(([Icon, label, sub]) => {
+          const I = Icon as typeof BookOpen;
+          return (
+            <div key={String(label)}>
+              <I size={15} />
+              <span>{String(label)}</span>
+              <strong>—</strong>
+              <small>{String(sub)}</small>
+            </div>
+          );
+        })}
       </div>
       <div className="dj-student-schedule">
-        <div className="flex items-center justify-between"><strong>Horário semanal</strong><span>5ª A</span></div>
+        <div className="flex items-center justify-between">
+          <strong>Horário semanal</strong>
+          <span>5ª A</span>
+        </div>
         <div className="dj-schedule-grid">
-          <span>Hora</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span>
-          {['07:00','08:00'].flatMap((hour,row)=>[
+          <span>Hora</span>
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          {["07:00", "08:00"].flatMap((hour, row) => [
             <span key={`${hour}-h`}>{hour}</span>,
-            ...['Mat.','Port.','C. Soc.','C. Nat.','Ed. F.'].map((s,i)=><span key={`${hour}-${i}`} className={(row+i)%2===0?'has-class':''}>{s}</span>)
+            ...["Mat.", "Port.", "C. Soc.", "C. Nat.", "Ed. F."].map((s, i) => (
+              <span
+                key={`${hour}-${i}`}
+                className={(row + i) % 2 === 0 ? "has-class" : ""}
+              >
+                {s}
+              </span>
+            )),
           ])}
         </div>
       </div>
@@ -444,7 +653,8 @@ export function StudentPreview({ compact = false }: { compact?: boolean }) {
 }
 
 export function SolutionProductPreview({ slug }: { slug: string }) {
-  if (["gestao-academica", "professores"].includes(slug)) return <PautasPreview />;
+  if (["gestao-academica", "professores"].includes(slug))
+    return <PautasPreview />;
   if (slug === "assiduidade") return <AttendancePreview />;
   if (slug === "gestao-financeira") return <FinancePreview />;
   if (slug === "mediateca") return <MediatecaPreview />;

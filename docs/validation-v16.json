@@ -1,0 +1,13 @@
+{
+  "localized_home": true,
+  "localized_layout": true,
+  "localized_dynamic_pages": true,
+  "localized_blog": true,
+  "localized_articles": true,
+  "language_switcher": true,
+  "hreflang": true,
+  "english_routes": true,
+  "proxy": true,
+  "missing_internal_imports": 0,
+  "unexpected_hardcoded_internal_links": 0
+}

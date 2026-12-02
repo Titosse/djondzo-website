@@ -119,7 +119,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading), var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-family:
+    var(--font-heading), var(--font-body), "Segoe UI", system-ui, sans-serif;
 }
 
 a {
@@ -429,11 +430,21 @@ svg {
   animation: hero-rise 520ms var(--ease-out-ui) forwards;
 }
 
-.hero-copy > :nth-child(1) { animation-delay: 40ms; }
-.hero-copy > :nth-child(2) { animation-delay: 90ms; }
-.hero-copy > :nth-child(3) { animation-delay: 140ms; }
-.hero-copy > :nth-child(4) { animation-delay: 190ms; }
-.hero-copy > :nth-child(5) { animation-delay: 240ms; }
+.hero-copy > :nth-child(1) {
+  animation-delay: 40ms;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 140ms;
+}
+.hero-copy > :nth-child(4) {
+  animation-delay: 190ms;
+}
+.hero-copy > :nth-child(5) {
+  animation-delay: 240ms;
+}
 
 .hero-preview {
   opacity: 0;
@@ -454,7 +465,6 @@ svg {
     transform: translateY(0) scale(1);
   }
 }
-
 
 .hero-accent-line {
   color: var(--color-action);
@@ -630,7 +640,8 @@ svg {
   transform: translateY(14px);
   transition:
     opacity var(--duration-explain) var(--ease-out-ui) var(--reveal-delay, 0ms),
-    transform var(--duration-explain) var(--ease-out-ui) var(--reveal-delay, 0ms);
+    transform var(--duration-explain) var(--ease-out-ui)
+      var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
@@ -1122,7 +1133,6 @@ svg {
   }
 }
 
-
 /* ==========================================================
    Home composition v10
    Narrower content axis, stronger editorial rhythm
@@ -1167,7 +1177,6 @@ svg {
     width: min(1120px, calc(100% - 6rem));
   }
 }
-
 
 /* ==========================================================
    Typography hierarchy + centered storytelling v12
@@ -1545,10 +1554,18 @@ form {
   white-space: nowrap;
 }
 
-.tone-success { color: #059669; }
-.tone-danger { color: #dc2626; }
-.tone-warning { color: #d97706; }
-.tone-info { color: #2563eb; }
+.tone-success {
+  color: #059669;
+}
+.tone-danger {
+  color: #dc2626;
+}
+.tone-warning {
+  color: #d97706;
+}
+.tone-info {
+  color: #2563eb;
+}
 
 .dj-kpi-strip {
   margin-top: 1rem;
@@ -1716,7 +1733,9 @@ form {
   scrollbar-width: none;
 }
 
-.dj-mediateca-tabs::-webkit-scrollbar { display: none; }
+.dj-mediateca-tabs::-webkit-scrollbar {
+  display: none;
+}
 
 .dj-mediateca-tabs span {
   flex: 0 0 auto;
@@ -1789,7 +1808,9 @@ form {
   border-bottom: 1px solid var(--color-border);
 }
 
-.dj-mediateca-list > div:last-child { border-bottom: 0; }
+.dj-mediateca-list > div:last-child {
+  border-bottom: 0;
+}
 
 .dj-book-mark {
   width: 28px;
@@ -1906,13 +1927,30 @@ form {
   padding: 0.6rem;
 }
 
-.dj-student-kpis svg { color: var(--color-action); }
+.dj-student-kpis svg {
+  color: var(--color-action);
+}
 .dj-student-kpis span,
 .dj-student-kpis strong,
-.dj-student-kpis small { display: block; }
-.dj-student-kpis span { margin-top: 0.4rem; color: var(--color-text-muted); font-size: 0.56rem; }
-.dj-student-kpis strong { margin-top: 0.12rem; color: var(--color-text); font-size: 0.8rem; font-weight: 700; }
-.dj-student-kpis small { margin-top: 0.12rem; color: var(--color-text-muted); font-size: 0.52rem; }
+.dj-student-kpis small {
+  display: block;
+}
+.dj-student-kpis span {
+  margin-top: 0.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.56rem;
+}
+.dj-student-kpis strong {
+  margin-top: 0.12rem;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.dj-student-kpis small {
+  margin-top: 0.12rem;
+  color: var(--color-text-muted);
+  font-size: 0.52rem;
+}
 
 .dj-schedule-grid {
   margin-top: 0.55rem;
@@ -1947,15 +1985,33 @@ form {
 }
 
 @media (min-width: 640px) {
-  .dj-window-layout { grid-template-columns: 138px minmax(0, 1fr); }
-  .dj-window-sidebar { padding: 0.8rem 0.65rem; }
-  .dj-window-nav { font-size: 0.7rem; }
-  .dj-finance-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .dj-kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .dj-kpi-cell:nth-child(n) { border-top: 0; }
-  .dj-kpi-cell + .dj-kpi-cell { border-left: 1px solid var(--color-border); }
-  .dj-filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .dj-student-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dj-window-layout {
+    grid-template-columns: 138px minmax(0, 1fr);
+  }
+  .dj-window-sidebar {
+    padding: 0.8rem 0.65rem;
+  }
+  .dj-window-nav {
+    font-size: 0.7rem;
+  }
+  .dj-finance-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dj-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dj-kpi-cell:nth-child(n) {
+    border-top: 0;
+  }
+  .dj-kpi-cell + .dj-kpi-cell {
+    border-left: 1px solid var(--color-border);
+  }
+  .dj-filter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dj-student-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 960px) {
@@ -1966,10 +2022,18 @@ form {
 }
 
 @media (max-width: 639px) {
-  .dj-window-sidebar span:not(.dj-window-nav-dot) { display: none; }
-  .dj-preview-pagehead { flex-direction: column; }
-  .dj-preview-actions { justify-content: flex-start; }
-  .dj-mediateca-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dj-window-sidebar span:not(.dj-window-nav-dot) {
+    display: none;
+  }
+  .dj-preview-pagehead {
+    flex-direction: column;
+  }
+  .dj-preview-actions {
+    justify-content: flex-start;
+  }
+  .dj-mediateca-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2119,7 +2183,12 @@ form {
   position: absolute;
   inset: auto 8% -1px 8%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(21, 93, 252, 0.25), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(21, 93, 252, 0.25),
+    transparent
+  );
   pointer-events: none;
 }
 
@@ -2144,12 +2213,12 @@ form {
 
 .showcase-frame-on-tint {
   border-color: #d5e2fb;
-  background: rgba(255,255,255,0.72);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .showcase-frame-dark {
-  border-color: rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .home-blue-stage {
@@ -2163,7 +2232,9 @@ form {
 
 .home-dark-link {
   color: #dbe6ff;
-  transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out-ui);
+  transition:
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-ui);
 }
 
 .home-dark-link:hover {
@@ -2211,7 +2282,9 @@ form {
   padding: 1.35rem 0;
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text);
-  transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
 .capability-row > svg:first-child {
@@ -2222,7 +2295,9 @@ form {
 .capability-row > svg:last-child {
   margin-top: 0.2rem;
   color: var(--color-text-muted);
-  transition: transform var(--duration-fast) var(--ease-out-ui), color var(--duration-fast) ease;
+  transition:
+    transform var(--duration-fast) var(--ease-out-ui),
+    color var(--duration-fast) ease;
 }
 
 .capability-row p {
@@ -2266,7 +2341,6 @@ form {
   }
 }
 
-
 /* ==========================================================
    v13 — Glass header + stronger pricing moment
    ========================================================== */
@@ -2289,7 +2363,9 @@ form {
   backdrop-filter: blur(20px) saturate(150%);
 }
 
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+@supports not (
+  (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))
+) {
   .site-header-glass,
   .site-header-mobile-glass {
     background: rgb(255 255 255 / 0.96);
@@ -2329,7 +2405,8 @@ form {
 }
 
 .price-display-value {
-  font-family: var(--font-heading), var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-family:
+    var(--font-heading), var(--font-body), "Segoe UI", system-ui, sans-serif;
   font-size: clamp(4rem, 9vw, 6.75rem);
   line-height: 0.84;
   letter-spacing: -0.065em;
@@ -2469,7 +2546,6 @@ form {
     transition: none !important;
   }
 }
-
 
 /* ==========================================================
    v14 — Typography visibility + pricing page + real mobile app
